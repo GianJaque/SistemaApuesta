@@ -1,0 +1,38 @@
+schema: spec-driven
+
+context: |
+  Project: sistema_de_apuestas — SaaS web application
+  Purpose: Financial control, bankroll management, sports/esports betting registration, dashboard with KPIs
+  Frontend: React.js/Next.js, Tailwind CSS, TypeScript, Recharts/Chart.js
+  Backend: Node.js (Express/NestJS) or Python (FastAPI)
+  Database: PostgreSQL or SQLite
+  Architecture: Greenfield — no existing code
+  Testing: No test runner detected (greenfield)
+
+strict_tdd: false
+
+rules:
+  proposal:
+    - Include rollback plan for risky changes
+    - Document rationale for backend framework choice (Node.js vs Python)
+  specs:
+    - Use Given/When/Then for scenarios
+    - Use RFC 2119 keywords (MUST, SHALL, SHOULD, MAY)
+  design:
+    - Include sequence diagrams for complex flows
+    - Document architecture decisions with rationale
+    - Prefer hexagonal/clean architecture for backend
+  tasks:
+    - Group by phase, use hierarchical numbering
+    - Keep tasks completable in one session
+  apply:
+    - Follow existing code patterns
+    - Initialize test framework before implementing features
+    tdd: false
+    test_command: ""
+  verify:
+    test_command: ""
+    build_command: ""
+    coverage_threshold: 0
+  archive:
+    - Warn before merging destructive deltas

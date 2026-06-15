@@ -1,0 +1,77 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String
+  name      String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  bankrollConfig BankrollConfig?
+  categories     Category[]
+  bets           Bet[]
+
+  @@map("users")
+}
+
+model BankrollConfig {
+  id            String   @id @default(uuid())
+  initialAmount Decimal  @default(0) @map("initial_amount") @db.Decimal(12, 2)
+  userId        String   @unique @map("user_id")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("bankroll_configs")
+}
+
+model Category {
+  id        String   @id @default(uuid())
+  name      String
+  icon      String?
+  color     String?
+  userId    String   @map("user_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bets Bet[]
+
+  @@unique([userId, name])
+  @@map("categories")
+}
+
+model Bet {
+  id          String    @id @default(uuid())
+  amount      Decimal   @db.Decimal(10, 2)
+  odds        Decimal   @db.Decimal(5, 2)
+  status      BetStatus @default(PENDING)
+  netResult   Decimal   @default(0) @map("net_result") @db.Decimal(12, 2)
+  description String?
+  categoryId  String    @map("category_id")
+  userId      String    @map("user_id")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+
+  @@index([userId, status])
+  @@index([userId, categoryId])
+  @@map("bets")
+}
+
+enum BetStatus {
+  PENDING
+  WON
+  LOST
+}
