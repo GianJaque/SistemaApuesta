@@ -1,12 +1,14 @@
 import { Module } from '@nestjs/common';
+import { PrismaModule } from '../prisma/prisma.module';
 import { ReportService } from './report.service';
 import { ReportController } from './report.controller';
-import { BetModule } from '../bet/bet.module';
+import { ExcelExportService } from './services/excel-export.service';
+import { PdfExportService } from './services/pdf-export.service';
 
 @Module({
-  imports: [BetModule],
+  imports: [PrismaModule],
   controllers: [ReportController],
-  providers: [ReportService],
+  providers: [ReportService, ExcelExportService, PdfExportService],
   exports: [ReportService],
 })
 export class ReportModule {}
