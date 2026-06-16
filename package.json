@@ -1,5 +1,5 @@
 {
-  "name": "sistema-de-apuestas",
+  "name": "bankroll-dashboard",
   "private": true,
   "workspaces": [
     "apps/*",
@@ -12,11 +12,16 @@
     "clean": "turbo clean"
   },
   "devDependencies": {
+    "@types/pdfmake": "^0.3.3",
     "turbo": "^2.4.0",
     "typescript": "^5.7.0"
   },
-  "packageManager": "npm@11.16.0",
+  "packageManager": "npm@10.0.0",
   "engines": {
     "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "pdfmake": "^0.3.11",
+    "xlsx": "^0.18.5"
   }
 }
