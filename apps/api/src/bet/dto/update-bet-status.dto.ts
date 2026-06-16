@@ -1,7 +1,6 @@
-import { IsEnum } from 'class-validator';
-import { BetStatus } from '@prisma/client';
+import { IsIn } from 'class-validator';
 
 export class UpdateBetStatusDto {
-  @IsEnum(BetStatus)
-  status: BetStatus;
+  @IsIn(['WON', 'LOST'])
+  status!: 'WON' | 'LOST';
 }
